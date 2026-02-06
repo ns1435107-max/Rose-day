@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rose Day Unlock 🌹</title>  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:radial-gradient(circle at top,#ffb3c6,#590d22);
+      font-family:'Poppins',sans-serif;
+      overflow:hidden;
+      color:#fff;
+    }
+
+    .card{
+      width:400px;
+      padding:38px 30px;
+      border-radius:30px;
+      background:rgba(255,255,255,0.16);
+      backdrop-filter:blur(18px);
+      box-shadow:0 35px 80px rgba(0,0,0,0.45);
+      text-align:center;
+      z-index:2;
+    }
+
+    h1{font-family:'Playfair Display',serif;font-size:2.3rem;margin-bottom:6px}
+    .subtitle{font-size:0.85rem;opacity:0.85;margin-bottom:16px}
+
+    .garden{position:relative;height:120px;margin:10px 0 15px}
+    .rose-btn{font-size:3.8rem;cursor:pointer;user-select:none}
+
+    .progress{height:7px;width:100%;background:rgba(255,255,255,0.25);border-radius:10px;overflow:hidden;margin:14px 0}
+    .bar{height:100%;width:0%;background:#ff4d6d;transition:width 0.25s ease}
+
+    .locks{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+
+    .lock{flex:1;padding:10px 6px;border-radius:16px;background:rgba(255,255,255,0.2);font-size:0.75rem;opacity:0.5;cursor:not-allowed}
+    .lock.unlocked{opacity:1;cursor:pointer;background:#fff;color:#7b1125}
+
+    .falling{position:absolute;top:-20px;animation:fall linear infinite;pointer-events:none;z-index:10}
+    .falling.rose{pointer-events:auto;cursor:pointer;z-index:11}
+
+    @keyframes fall{to{transform:translateY(120vh) rotate(360deg)}}
+
+    /* Popup */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.55);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:5;
+    }
+
+    .popup{
+      width:320px;
+      padding:30px 24px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.18);
+      backdrop-filter:blur(18px);
+      text-align:center;
+      animation:pop 0.4s ease forwards;
+    }
+
+    @keyframes pop{
+      from{transform:scale(0.8);opacity:0}
+      to{transform:scale(1);opacity:1}
+    }
+
+    .popup p{font-size:0.95rem;line-height:1.7;margin-bottom:18px}
+
+    .popup button{
+      padding:8px 22px;
+      border:none;
+      border-radius:20px;
+      background:#fff;
+      color:#7b1125;
+      cursor:pointer;
+    }
+  </style></head>
+<body><div class="card">
+  <h1>Rose Day</h1>
+  <div class="subtitle">Collect only the roses 🌹</div>  <div class="garden">
+    <div class="rose-btn" onclick="spawnFalling()">🌹</div>
+  </div>  <div class="progress"><div class="bar" id="bar"></div></div>  <div class="locks">
+    <div class="lock" id="l1" onclick="openLock(1)">A secret I never told</div>
+    <div class="lock" id="l2" onclick="openLock(2)">Something special for you</div>
+    <div class="lock" id="l3" onclick="openLock(3)">My view of you</div>
+  </div>
+</div><!-- Popup --><div class="overlay" id="overlay">
+  <div class="popup">
+    <p id="popupText"></p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div><script>
+  let roses=0;
+  let stage=1;
+  const need=5;
+
+  const texts={
+    1:"childrens day pe 8th me jaab mam pens de rhi thi toh mujhe green mila tha but i somehow noticed tumhare paas red h toh maine mam ko bolke ki mam red mera fav colour h mujhe red wala de dijiye na i took the red one phir manan se jaake puchh rhe the ki tujhe kon sa colour mila taki tu notice kare ki humare dono ke paas same colour hai(waise hum tumse bhot time tak baat nhi karte the iss daar se ki tum mujhe friendzone na kar do par akhir wahi hua :-( )",
+    2:"dekho humko option banna pasand toh nhi h magar tum saari duniya dekh lo uske baad bhi koi nhi mile toh yaad rakhna ek ladki h jo intezar kar rhi hai tumhara",
+    3:"tum yaar bhot pookie ho bhot jayada ngl tuhare saath aab comfortable feel kaene lage h ek chiz h tumhari feelings ko decode karna thora muskil h par kabhie na kabhie wo bhi ho hi jaega"
+  };
+
+  function collectRose(el){
+    el.remove();
+    roses++;
+    document.getElementById('bar').style.width=`${(roses/need)*100}%`;
+
+    if(roses>=need){
+      unlock(stage);
+      roses=0;
+      document.getElementById('bar').style.width='0%';
+      stage++;
+    }
+  }
+
+  function unlock(n){
+    const l=document.getElementById('l'+n);
+    l.classList.add('unlocked');
+    l.innerText='Open';
+    showPopup('✨ Something unlocked');
+  }
+
+  function openLock(n){
+    const l=document.getElementById('l'+n);
+    if(!l.classList.contains('unlocked')) return;
+    showPopup(texts[n]);
+  }
+
+  function showPopup(text){
+    document.getElementById('popupText').innerText=text;
+    document.getElementById('overlay').style.display='flex';
+  }
+
+  function closePopup(){
+    document.getElementById('overlay').style.display='none';
+  }
+
+  function spawnFalling(){
+    const items=['🌹','🌸','🌼','💮'];
+    for(let i=0;i<5;i++){
+      const f=document.createElement('div');
+      const icon=items[Math.floor(Math.random()*items.length)];
+      f.className='falling'+(icon==='🌹'?' rose':'');
+      f.innerText=icon;
+      f.style.left=Math.random()*100+'vw';
+      f.style.fontSize=(14+Math.random()*18)+'px';
+      f.style.animationDuration=(4+Math.random()*4)+'s';
+      if(icon==='🌹') f.onclick=()=>collectRose(f);
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),8000);
+    }
+  }
+</script></body>
+</html>
